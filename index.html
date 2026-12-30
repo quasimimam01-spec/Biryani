@@ -1,0 +1,314 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dastarkhwan-e-Biryani | The Royal Heritage of Indian Biryani</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for Royal Headings & Inter for clean readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp culinary & UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        saffron: '#D97706',
+                        gold: '#EAB308',
+                        'royal-gold': '#C5A059',
+                        charcoal: '#121212',
+                        'charcoal-light': '#1E1E1E',
+                        cream: '#FDFBF7',
+                        'cream-dark': '#F3EFE6'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom animations & luxury aesthetic touches */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+        .fade-in-section {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        /* Gold gradient text */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #FDE047, #D97706, #C5A059);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Subtle royal pattern overlay */
+        .royal-pattern {
+            background-image: radial-gradient(rgba(197, 160, 89, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D97706;
+        }
+        /* Modal backdrop transition */
+        .modal-active {
+            display: flex !important;
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-charcoal text-cream font-sans antialiased overflow-x-hidden selection:bg-saffron selection:text-white">
+
+    <!-- ================= NAVIGATION BAR ================= -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-charcoal/85 backdrop-blur-md border-b border-royal-gold/20 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full border border-royal-gold flex items-center justify-center bg-charcoal-light group-hover:bg-royal-gold/20 transition">
+                        <i class="fa-solid fa-crown text-royal-gold text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-gold-gradient block leading-none">Dastarkhwan</span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-cream/60">Royal Biryani</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-cream/80 hover:text-royal-gold transition">Home</a>
+                    <a href="#dum-pukht" class="text-sm font-medium text-cream/80 hover:text-royal-gold transition">Art of Dum</a>
+                    <a href="#varieties" class="text-sm font-medium text-cream/80 hover:text-royal-gold transition">Royal Menu</a>
+                    <a href="#spices" class="text-sm font-medium text-cream/80 hover:text-royal-gold transition">The Spices</a>
+                    <a href="#varieties" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-saffron to-royal-gold text-charcoal font-semibold text-sm hover:shadow-lg hover:shadow-saffron/30 transition transform hover:-translate-y-0.5">
+                        Explore Recipes
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-cream/80 hover:text-royal-gold p-2 focus:outline-none" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal-light border-b border-royal-gold/20 px-4 pt-2 pb-6 space-y-3">
+            <a href="#home" class="block px-3 py-2 rounded-lg text-base font-medium text-cream/90 hover:bg-royal-gold/10 hover:text-royal-gold">Home</a>
+            <a href="#dum-pukht" class="block px-3 py-2 rounded-lg text-base font-medium text-cream/90 hover:bg-royal-gold/10 hover:text-royal-gold">Art of Dum</a>
+            <a href="#varieties" class="block px-3 py-2 rounded-lg text-base font-medium text-cream/90 hover:bg-royal-gold/10 hover:text-royal-gold">Royal Menu</a>
+            <a href="#spices" class="block px-3 py-2 rounded-lg text-base font-medium text-cream/90 hover:bg-royal-gold/10 hover:text-royal-gold">The Spices</a>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 royal-pattern overflow-hidden">
+        <!-- Decorative Ambient Glows -->
+        <div class="absolute top-1/4 -left-20 w-72 h-72 bg-saffron/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -right-20 w-80 h-80 bg-royal-gold/15 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Hero Text Content -->
+            <div class="lg:col-span-7 text-center lg:text-left fade-in-section">
+                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-royal-gold/40 bg-royal-gold/10 text-royal-gold text-xs sm:text-sm font-medium tracking-wider uppercase mb-6">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                    <span>A Symphony of Saffron & Slow-Cooked Magic</span>
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+                    Every Grain Tells a <span class="text-gold-gradient italic">Royal Tale.</span>
+                </h1>
+                
+                <p class="text-cream/70 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                    Welcome to <strong class="text-royal-gold font-medium">Dastarkhwan-e-Biryani</strong> — a curated culinary tribute to India’s most celebrated dish. From the fiery Nizami kitchens of Hyderabad to the delicate floral aromas of Lucknow, discover the timeless craft of <em>Dum Pukht</em>.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#varieties" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-saffron to-royal-gold text-charcoal font-bold text-sm uppercase tracking-wider hover:shadow-xl hover:shadow-saffron/25 transition transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <span>Explore The Varieties</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#dum-pukht" class="w-full sm:w-auto px-8 py-4 rounded-full border border-royal-gold/50 text-cream font-medium text-sm uppercase tracking-wider hover:bg-royal-gold/10 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-scroll text-royal-gold"></i>
+                        <span>The History of Dum</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="mt-12 pt-8 border-t border-royal-gold/20 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-royal-gold">400+</p>
+                        <p class="text-xs text-cream/60 uppercase tracking-wider mt-1">Years of Legacy</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-royal-gold">26+</p>
+                        <p class="text-xs text-cream/60 uppercase tracking-wider mt-1">Regional Styles</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-royal-gold">15+</p>
+                        <p class="text-xs text-cream/60 uppercase tracking-wider mt-1">Whole Spices</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Featured Visual -->
+            <div class="lg:col-span-5 flex justify-center relative">
+                <div class="relative w-72 h-72 sm:w-96 sm:h-96 animate-float">
+                    <!-- Decorative Gold Ring -->
+                    <div class="absolute -inset-4 rounded-full border border-dashed border-royal-gold/40 animate-[spin_40s_linear_infinite]"></div>
+                    <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-saffron via-royal-gold to-transparent opacity-60 blur-sm"></div>
+                    <!-- Main Image Container -->
+                    <div class="relative w-full h-full rounded-full overflow-hidden border-4 border-charcoal-light shadow-2xl shadow-black/80">
+                        <img 
+                            src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=85" 
+                            alt="Royal Hyderabadi Biryani served in a traditional pot"
+                            onerror="this.src='https://placehold.co/600x600/1E1E1E/C5A059?text=Royal+Biryani'"
+                            class="w-full h-full object-cover scale-105 hover:scale-110 transition duration-700"
+                        >
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-3 -left-3 sm:bottom-4 sm:-left-6 bg-charcoal-light/95 backdrop-blur-md border border-royal-gold/40 rounded-2xl p-3 sm:p-4 shadow-xl flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-saffron/20 flex items-center justify-center text-saffron">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-cream/60">Signature Technique</p>
+                            <p class="font-serif font-bold text-sm text-cream">Handi Dum Pukht</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HISTORY & ART OF DUM PUKHT ================= -->
+    <section id="dum-pukht" class="py-20 sm:py-28 bg-charcoal-light relative border-y border-royal-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-royal-gold text-xs uppercase tracking-[0.3em] font-semibold">The Culinary Philosophy</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-3 mb-5">The Art of <span class="text-gold-gradient italic">Dum Pukht</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-royal-gold to-transparent mx-auto mb-6"></div>
+                <p class="text-cream/70 leading-relaxed">
+                    Derived from the Persian words <em>"Dum"</em> (to breathe) and <em>"Pukht"</em> (to cook), this royal slow-cooking technique seals aged basmati rice, marinated meat, and aromatic spices inside a heavy dough-sealed copper handi.
+                </p>
+            </div>
+
+            <!-- 3 Pillars of Dum Pukht -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Pillar 1 -->
+                <div class="bg-charcoal p-8 rounded-3xl border border-royal-gold/20 hover:border-royal-gold/60 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-saffron/15 flex items-center justify-center text-saffron text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-temperature-arrow-down"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cream mb-3">1. Sealing the Aroma (Parda)</h3>
+                    <p class="text-cream/65 text-sm leading-relaxed">
+                        A ring of whole wheat dough seals the lid tightly to the pot, trapping every whisper of saffron, rose water, and kewra steam so the dish cooks purely in its own rich juices.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-charcoal p-8 rounded-3xl border border-royal-gold/20 hover:border-royal-gold/60 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-royal-gold/15 flex items-center justify-center text-royal-gold text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cream mb-3">2. Royal Layering (Teh)</h3>
+                    <p class="text-cream/65 text-sm leading-relaxed">
+                        Parboiled long-grain aged Basmati rice is delicately layered with tender meat, caramelized golden onions (<em>birista</em>), fresh mint, coriander, and warm saffron-infused milk.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-charcoal p-8 rounded-3xl border border-royal-gold/20 hover:border-royal-gold/60 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-saffron/15 flex items-center justify-center text-saffron text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cream mb-3">3. Dual-Coal Heat</h3>
+                    <p class="text-cream/65 text-sm leading-relaxed">
+                        Glowing charcoal embers are placed both beneath the handi and on top of its brass lid, ensuring gentle, even heat radiates from all directions until each grain elongates beautifully.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= INTERACTIVE MENU / VARIETIES ================= -->
+    <section id="varieties" class="py-20 sm:py-28 relative royal-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-royal-gold text-xs uppercase tracking-[0.3em] font-semibold">Signature Selections</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-3 mb-5">The Royal <span class="text-gold-gradient italic">Varieties</span></h2>
+                <p class="text-cream/70">Explore India’s iconic regional biryanis. Click any variety to view its authentic step-by-step recipe.</p>
+            </div>
+
+            <!-- Interactive Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" id="filter-container">
+                <button onclick="filterBiryani('all', this)" class="filter-btn active px-6 py-2.5 rounded-full text-sm font-semibold bg-royal-gold text-charcoal transition">
+                    All Regions
+                </button>
+                <button onclick="filterBiryani('south', this)" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium border border-royal-gold/40 text-cream/80 hover:border-royal-gold transition">
+                    South India
+                </button>
+                <button onclick="filterBiryani('north', this)" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium border border-royal-gold/40 text-cream/80 hover:border-royal-gold transition">
+                    North India
+                </button>
+                <button onclick="filterBiryani('east', this)" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium border border-royal-gold/40 text-cream/80 hover:border-royal-gold transition">
+                    East India
+                </button>
+            </div>
+
+            <!-- Biryani Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8" id="biryani-grid">
+                <!-- Cards will be dynamically rendered by JavaScript for cleanliness & interactivity -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ESSENCE OF SPICES SECTION ================= -->
+    <section id="spices" class="py-20 bg-cream text-charcoal relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-saffron text-xs uppercase tracking-[0.3em] font-bold">The Secret Blend</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-3 mb-5">Crafted with <span class="text-saffron italic">Shahi</span> Spices</h2>
+                    <p class="text-charcoal/75 mb-6 leading-relaxed">
+                        A true royal biryani never overwhelms the palate with raw heat—instead, it dances with layers of floral, earthy, and warming notes achieved through freshly roasted whole spices.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-full bg-saffron/15 text-saffron flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-leaf text-sm"></i></span>
+                            <div>
+                                <h4 class="font-bold text-sm">Kashmiri Saffron (Kesar)</h4>
+                                <p class="text-xs text-charcoal/70">Soaked in warm milk to impart a regal golden hue and honeyed aroma.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
