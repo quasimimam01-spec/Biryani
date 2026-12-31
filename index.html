@@ -12,7 +12,6 @@
       --surface-hover: #14110e;
       --gold: #c9a96e;
       --gold-bright: #e5c98e;
-      --gold-dim: rgba(201, 169, 110, 0.18);
       --ivory: #f4efe6;
       --stone: #9e9589;
       --border: rgba(201, 169, 110, 0.16);
@@ -20,7 +19,6 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -32,7 +30,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient Glow */
     body::before {
       content: "";
       position: fixed;
@@ -46,7 +43,7 @@
       z-index: 0;
     }
 
-    /* Hero Section */
+    /* Hero */
     header {
       position: relative;
       z-index: 1;
@@ -74,9 +71,7 @@
       line-height: 1.15;
     }
 
-    header h1 span {
-      color: var(--gold-bright);
-    }
+    header h1 span { color: var(--gold-bright); }
 
     .subtitle {
       font-family: 'Cormorant Garamond', serif;
@@ -94,7 +89,6 @@
       color: var(--stone);
       font-size: 0.92rem;
       font-weight: 300;
-      letter-spacing: 0.01em;
     }
 
     .divider {
@@ -120,7 +114,7 @@
       transform: rotate(45deg);
     }
 
-    /* Navigation / Filter Bar */
+    /* Filter Bar */
     .filter-wrap {
       position: relative;
       z-index: 1;
@@ -141,15 +135,11 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.35s ease;
       font-family: 'Inter', sans-serif;
     }
 
-    .filter-btn:hover {
-      color: var(--ivory);
-      border-color: var(--border);
-    }
-
+    .filter-btn:hover { color: var(--ivory); border-color: var(--border); }
     .filter-btn.active {
       color: var(--gold-bright);
       border-color: var(--border-strong);
@@ -171,45 +161,57 @@
       gap: 2rem;
     }
 
-    /* Editorial Card */
+    /* Card with Image */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 2.2rem 2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease, background-color 0.45s ease;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 2rem;
-      right: 2rem;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: 0;
-      transition: opacity 0.45s ease;
+      overflow: hidden;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease;
     }
 
     .card:hover {
       transform: translateY(-6px);
-      background: var(--surface-hover);
       border-color: var(--border-strong);
     }
 
-    .card:hover::before {
-      opacity: 1;
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1d150c, #0b0907);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+      filter: brightness(0.92) contrast(1.05);
+    }
+
+    .card:hover .card-img {
+      transform: scale(1.06);
+      filter: brightness(1) contrast(1.08);
+    }
+
+    .card-body {
+      padding: 1.8rem 1.8rem 2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
     }
 
     .card-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.1rem;
     }
 
     .card-index {
@@ -228,11 +230,11 @@
 
     .card h2 {
       font-family: 'Cinzel', serif;
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 500;
       letter-spacing: 0.03em;
       color: var(--ivory);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.4rem;
       line-height: 1.3;
     }
 
@@ -241,25 +243,24 @@
       font-style: italic;
       font-size: 1.02rem;
       color: var(--gold);
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.1rem;
     }
 
     .distinction {
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       color: var(--stone);
       font-weight: 300;
       line-height: 1.7;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.6rem;
     }
 
-    /* Spice Intensity Bar */
     .intensity-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.9rem 0;
+      padding: 0.85rem 0;
       border-top: 1px solid var(--border);
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.1rem;
     }
 
     .intensity-label {
@@ -281,18 +282,14 @@
       background: rgba(201, 169, 110, 0.2);
     }
 
-    .bar.filled {
-      background: var(--gold-bright);
-    }
+    .bar.filled { background: var(--gold-bright); }
 
     .intensity-text {
       font-size: 0.72rem;
       color: var(--gold-bright);
       margin-left: 8px;
-      font-weight: 400;
     }
 
-    /* Action Button */
     .recipe-btn {
       width: 100%;
       background: transparent;
@@ -328,15 +325,7 @@
       z-index: 1000;
     }
 
-    .modal-overlay.show {
-      display: flex;
-      animation: fadeIn 0.3s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    .modal-overlay.show { display: flex; }
 
     .modal {
       background: #0d0b09;
@@ -345,18 +334,26 @@
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 3rem 2.6rem;
       position: relative;
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
     }
 
+    .modal-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-inner { padding: 2.2rem 2.4rem 2.6rem; }
+
     .close-btn {
       position: absolute;
-      top: 1.4rem;
-      right: 1.5rem;
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--stone);
+      top: 1rem;
+      right: 1rem;
+      background: rgba(7, 6, 5, 0.75);
+      border: 1px solid var(--border-strong);
+      color: var(--ivory);
       width: 38px;
       height: 38px;
       font-size: 1.3rem;
@@ -364,391 +361,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.25s ease;
+      z-index: 2;
     }
 
-    .close-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold-bright);
-    }
+    .close-btn:hover { background: var(--gold); color: #070605; }
 
     .modal-eyebrow {
       font-size: 0.68rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
     }
 
     .modal h2 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 500;
-      color: var(--ivory);
-      padding-right: 2.5rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .modal-origin {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--gold);
-      margin-bottom: 1.8rem;
-    }
-
-    .modal-section {
-      padding: 1.4rem 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .modal-section h3 {
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      margin-bottom: 0.75rem;
-      font-weight: 500;
-    }
-
-    .modal-section p, .modal-section li {
-      font-size: 0.9rem;
-      color: #d6cfc3;
-      font-weight: 300;
-      line-height: 1.75;
-      margin-bottom: 0.5rem;
-    }
-
-    .modal-section ul, .modal-section ol {
-      padding-left: 1.2rem;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 3rem 1.5rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.75rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--stone);
-    }
-
-    footer span {
-      color: var(--gold-bright);
-      font-family: 'Cinzel', serif;
-      letter-spacing: 0.1em;
-    }
-
-    @media (max-width: 600px) {
-      .modal { padding: 2.2rem 1.5rem; }
-      header { padding: 4.5rem 1.2rem 3rem; }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="eyebrow">The Culinary Archives of India</div>
-    <h1>Dastarkhwan-e-<span>Biryani</span></h1>
-    <div class="subtitle">“A timeless anthology of saffron, smoke, and slow-sealed perfection.”</div>
-    <p class="lead">Explore eight illustrious regional traditions—each defined by royal patronage, heirloom grains, and generations of culinary mastery.</p>
-    <div class="divider"><div class="divider-diamond"></div></div>
-  </header>
-
-  <nav class="filter-wrap" aria-label="Filter by region">
-    <button class="filter-btn active" onclick="filterBiryanis('all', this)">All Regions</button>
-    <button class="filter-btn" onclick="filterBiryanis('South India', this)">South India</button>
-    <button class="filter-btn" onclick="filterBiryanis('North & East', this)">North &amp; East</button>
-    <button class="filter-btn" onclick="filterBiryanis('West India', this)">West India</button>
-  </nav>
-
-  <main class="container">
-    <div class="biryani-grid" id="biryaniGrid"></div>
-  </main>
-
-  <div class="modal-overlay" id="recipeModal" onclick="closeModalOutside(event)">
-    <div class="modal">
-      <button class="close-btn" onclick="closeModal()" aria-label="Close modal">&times;</button>
-      <div id="modalContent"></div>
-    </div>
-  </div>
-
-  <footer>
-    Curated in Celebration of Royal Indian Gastronomy &nbsp;·&nbsp; <span>Dastarkhwan-e-Biryani</span>
-  </footer>
-
-  <script>
-    const biryanis = [
-      {
-        name: "Hyderabadi Kachhi Dum",
-        region: "South India",
-        origin: "Hyderabad, Telangana · Courts of the Nizams",
-        spiceLevel: 5,
-        spiceText: "Bold",
-        famous: "Crafted through the revered raw-layered method, where marinated meat and parboiled aged Basmati are sealed inside a heavy cauldron to steam together in saffron and mint.",
-        history: "Originating in the opulent 18th-century kitchens of the Asaf Jahi Nizams, this masterpiece bridges Mughal elegance with the spirited spice heritage of the Deccan.",
-        ingredients: [
-          "Aged long-grain Basmati rice",
-          "Prime bone-in mutton or chicken",
-          "Crisp golden caramelized onions",
-          "Saffron strands steeped in warm milk",
-          "Fresh mint, cilantro, and lime juice",
-          "Whole royal spices including shahi jeera and green cardamom"
-        ],
-        steps: [
-          "Marinate the raw meat overnight with thick yogurt, ginger-garlic paste, crushed caramelized onions, red chilli, and warm aromatic spices.",
-          "Arrange the marinated meat at the base of a heavy-bottomed pot and crown it with seventy-percent cooked Basmati rice.",
-          "Drizzle warm saffron milk, clarified butter, fresh herbs, and crisp onions over the surface.",
-          "Seal the lid with wheat dough and slow-cook over gentle heat for forty-five minutes until fragrant and tender."
-        ]
-      },
-      {
-        name: "Lucknowi Awadhi",
-        region: "North & East",
-        origin: "Lucknow, Uttar Pradesh · Era of the Nawabs",
-        spiceLevel: 2,
-        spiceText: "Delicate",
-        famous: "Celebrated for perfume over pungency—velvety grains infused with saffron, kewra essence, rose water, and subtle edible floral extracts.",
-        history: "Perfected in the royal courts of Awadh using the gentle cooked-layer technique, where meat and rice are separately prepared before uniting under quiet steam.",
-        ingredients: [
-          "Extra-long aged Basmati rice",
-          "Tender cuts of mutton or chicken",
-          "Slow-simmered spiced meat broth",
-          "Kewra essence and distilled rose water",
-          "Kashmiri saffron strands",
-          "Pure clarified butter"
-        ],
-        steps: [
-          "Simmer the meat gently with a muslin sachet of whole spices until remarkably tender, then strain and reserve the aromatic broth.",
-          "Parboil the aged Basmati rice directly in the seasoned broth for delicate depth.",
-          "Layer the meat and rice alternately, finish with saffron milk, kewra, rose water, and ghee, then rest sealed over low heat for twenty-five minutes."
-        ]
-      },
-      {
-        name: "Kolkata Royal",
-        region: "North & East",
-        origin: "Metiabruz, Kolkata · Nawab Wajid Ali Shah",
-        spiceLevel: 2,
-        spiceText: "Subtle",
-        famous: "Unmistakable for its velvety golden potato and boiled egg—lightly spiced, delicately aromatic, and kissed with floral sweetness.",
-        history: "Following the 1856 exile of Nawab Wajid Ali Shah from Lucknow to Kolkata, his royal chefs introduced spiced potatoes to enrich the banquet, creating an enduring icon.",
-        ingredients: [
-          "Long-grain Basmati rice",
-          "Saffron-infused golden seared potatoes",
-          "Hard-boiled eggs",
-          "Succulent mutton or chicken",
-          "Distilled sweet floral essence and kewra water",
-          "Freshly grated nutmeg and mace"
-        ],
-        steps: [
-          "Simmer halved potatoes in lightly salted, saffron-tinted water, then sear in clarified butter until softly golden.",
-          "Braise the meat gently with mild spices and delicate aromatics until tender.",
-          "Compose layers of rice, meat, potatoes, and eggs; mist with floral essence and ghee before sealing for a quiet final steam."
-        ]
-      },
-      {
-        name: "Malabar Coastal",
-        region: "South India",
-        origin: "Kozhikode, Kerala · Historic Spice Coast",
-        spiceLevel: 3,
-        spiceText: "Balanced",
-        famous: "Replaces long Basmati with prized short-grain Kaima rice, crowned with caramelized shallots, toasted cashews, and plump golden raisins.",
-        history: "Shaped by centuries of maritime trade along the Arabian Sea, blending Middle Eastern rice traditions with the lush spice gardens of Kerala.",
-        ingredients: [
-          "Heirloom Kaima short-grain rice",
-          "Chicken, mutton, or firm coastal fish",
-          "Toasted cashews and sweet raisins",
-          "Pure clarified butter",
-          "Crushed green chillies and fresh curry leaves",
-          "Crisp golden fried shallots"
-        ],
-        steps: [
-          "Toast cashews, plump raisins, and thinly sliced shallots in clarified butter until deeply golden and reserve for garnish.",
-          "Simmer the protein in a fragrant blend of tomatoes, green chillies, fresh mint, and coastal whole spices.",
-          "Layer ghee-tossed Kaima rice over the masala, scatter with roasted nuts and shallots, and steam gently until aromatic."
-        ]
-      },
-      {
-        name: "Ambur Heritage",
-        region: "South India",
-        origin: "Ambur, Tamil Nadu · Nawabs of Arcot",
-        spiceLevel: 4,
-        spiceText: "Vibrant",
-        famous: "Distinguished by heirloom Seeraga Samba rice and soaked red chilli paste, delivering a bright interplay of heat, ripe tomato, and cultured yogurt.",
-        history: "Emerging from the storied kitchens of the Nawabs of Arcot, this celebrated southern classic is traditionally accompanied by roasted eggplant relish.",
-        ingredients: [
-          "Fragrant Seeraga Samba rice",
-          "Tender mutton or chicken",
-          "Soaked dried red chilli paste",
-          "Ripe tomatoes and thick curd",
-          "Fresh mint and coriander leaves"
-        ],
-        steps: [
-          "Soak dried red chillies in warm water and grind into a smooth, vibrant crimson paste.",
-          "Sauté onions, ginger-garlic, tomatoes, curd, and chilli paste until glossy, then braise the meat until tender.",
-          "Fold in washed Seeraga Samba rice and cook together in a single pot over gentle heat until fluffy and infused."
-        ]
-      },
-      {
-        name: "Dindigul Pepper",
-        region: "South India",
-        origin: "Dindigul, Tamil Nadu · Est. 1957",
-        spiceLevel: 5,
-        spiceText: "Fiery",
-        famous: "Anchored by freshly stone-ground black pepper, fennel, and pearl shallots—lending a dramatic deep hue and unmistakable peppery warmth.",
-        history: "Established in 1957 by Nagasamy Naidu, famed for his signature turban, this dish rose from a modest kitchen to a pillar of South Indian culinary pride.",
-        ingredients: [
-          "Heirloom Seeraga Samba rice",
-          "Young bone-in goat meat",
-          "Freshly cracked black peppercorns",
-          "Small pearl onions",
-          "Fresh lemon juice and garden mint"
-        ],
-        steps: [
-          "Coarsely grind black pepper, fennel, cumin, and coriander seeds fresh moments before cooking.",
-          "Caramelize pearl onions and sear the meat in the aromatic spice blend until deeply fragrant.",
-          "Simmer with Seeraga Samba rice and a finishing squeeze of fresh lemon juice until every grain glistens."
-        ]
-      },
-      {
-        name: "Sindhi Spiced",
-        region: "West India",
-        origin: "Sindh Heritage · Celebrated Across Western India",
-        spiceLevel: 4,
-        spiceText: "Zesty",
-        famous: "A lively mosaic of tangy dried plums, velvety yogurt, crisp green chillies, and golden potato wedges crafted to awaken the palate.",
-        history: "Carried across generations by the Sindhi community, this festive centerpiece graces grand weddings and family gatherings across Mumbai and Gujarat.",
-        ingredients: [
-          "Aged long-grain Basmati rice",
-          "Mutton or chicken",
-          "Tangy dried plums",
-          "Golden fried potato wedges",
-          "Slit green chillies and ripe tomatoes",
-          "Creamy cultured yogurt"
-        ],
-        steps: [
-          "Build a lively, tangy gravy by slow-cooking the meat with tomatoes, yogurt, green chillies, and dried plums.",
-          "Interleave crisp potato wedges and parboiled fragrant Basmati rice over the rich base.",
-          "Finish with saffron strands, fresh mint, and ghee, then seal briefly so every layer marries."
-        ]
-      },
-      {
-        name: "Bohri Smoky",
-        region: "West India",
-        origin: "Dawoodi Bohra Community · Gujarat & Mumbai",
-        spiceLevel: 3,
-        spiceText: "Smoky",
-        famous: "Prized for its whisper of live charcoal smoke, gentle sweetness, and generously spiced golden potatoes.",
-        history: "The crowning treasure of traditional Dawoodi Bohra communal feasts, admired for its refined balance of aromatic smoke and comforting richness.",
-        ingredients: [
-          "Long-grain Basmati rice",
-          "Tender mutton or chicken",
-          "Golden fried potatoes",
-          "Live glowing charcoal and pure ghee for smoking",
-          "Ripe tomatoes and Kashmiri red chilli"
-        ],
-        steps: [
-          "Slow-cook the meat in a ruby-rich masala of ripe tomatoes, mild Kashmiri chilli, and aromatic spices.",
-          "Infuse the pot with live charcoal drizzled with pure ghee to lend a signature veil of wood smoke.",
-          "Layer fragrant Basmati rice and crisp golden potatoes, then seal tightly to lock in the royal aroma."
-        ]
-      }
-    ];
-
-    const grid = document.getElementById('biryaniGrid');
-    const modal = document.getElementById('recipeModal');
-    const modalContent = document.getElementById('modalContent');
-
-    function renderBars(level) {
-      let html = '';
-      for (let i = 1; i <= 5; i++) {
-        html += `<span class="bar ${i <= level ? 'filled' : ''}"></span>`;
-      }
-      return html;
-    }
-
-    function renderCards(filter = 'all') {
-      grid.innerHTML = '';
-      const filtered = filter === 'all' ? biryanis : biryanis.filter(b => b.region === filter);
-
-      filtered.forEach((item, displayIdx) => {
-        const idx = biryanis.indexOf(item);
-        const card = document.createElement('article');
-        card.className = 'card';
-        card.innerHTML = `
-          <div>
-            <div class="card-meta">
-              <span class="card-index">No. 0${displayIdx + 1}</span>
-              <span class="region-label">${item.region}</span>
-            </div>
-            <h2>${item.name}</h2>
-            <p class="origin-line">${item.origin}</p>
-            <p class="distinction">${item.famous}</p>
-          </div>
-          <div>
-            <div class="intensity-row">
-              <span class="intensity-label">Spice Profile</span>
-              <div class="intensity-bars">
-                ${renderBars(item.spiceLevel)}
-                <span class="intensity-text">${item.spiceText}</span>
-              </div>
-            </div>
-            <button class="recipe-btn" onclick="openModal(${idx})">View Provenance &amp; Recipe</button>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function filterBiryanis(region, btnElement) {
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      btnElement.classList.add('active');
-      renderCards(region);
-    }
-
-    function openModal(index) {
-      const b = biryanis[index];
-      modalContent.innerHTML = `
-        <div class="modal-eyebrow">${b.region} &nbsp;·&nbsp; ${b.spiceText} Profile</div>
-        <h2>${b.name}</h2>
-        <div class="modal-origin">${b.origin}</div>
-
-        <div class="modal-section">
-          <h3>Historical Provenance</h3>
-          <p>${b.history}</p>
-        </div>
-
-        <div class="modal-section">
-          <h3>Signature Distinction</h3>
-          <p>${b.famous}</p>
-        </div>
-
-        <div class="modal-section">
-          <h3>Key Ingredients</h3>
-          <ul>${b.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>
-        </div>
-
-        <div class="modal-section">
-          <h3>Method of Preparation</h3>
-          <ol>${b.steps.map(s => `<li>${s}</li>`).join('')}</ol>
-        </div>
-      `;
-      modal.classList.add('show');
-    }
-
-    function closeModal() {
-      modal.classList.remove('show');
-    }
-
-    function closeModalOutside(event) {
-      if (event.target === modal) {
-        closeModal();
-      }
-    }
-
-    // Initial Load
-    renderCards('all');
-  </script>
-</body>
-</html>
+      
+      font-size: clamp(1.6rem, 3vw, 2.
