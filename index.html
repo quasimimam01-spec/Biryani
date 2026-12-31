@@ -3,213 +3,314 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dastarkhwan-e-Biryani | The Royal Culinary Legacy</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <title>Dastarkhwan-e-Biryani | An Editorial Tribute to India's Royal Rice Craft</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0c0906;
-      --card-bg: #16110b;
-      --gold: #d4af37;
-      --gold-light: #f4d87c;
-      --saffron: #c96f28;
-      --cream: #f5ede0;
-      --muted: #b8aa96;
-      --border: rgba(212, 175, 55, 0.25);
+      --bg-obsidian: #070605;
+      --surface: #0e0c0a;
+      --surface-hover: #14110e;
+      --gold: #c9a96e;
+      --gold-bright: #e5c98e;
+      --gold-dim: rgba(201, 169, 110, 0.18);
+      --ivory: #f4efe6;
+      --stone: #9e9589;
+      --border: rgba(201, 169, 110, 0.16);
+      --border-strong: rgba(201, 169, 110, 0.42);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Poppins', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
       line-height: 1.65;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Header & Hero */
+    /* Ambient Glow */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 550px;
+      background: radial-gradient(ellipse at center, rgba(201, 169, 110, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Hero Section */
     header {
+      position: relative;
+      z-index: 1;
       text-align: center;
-      padding: 5rem 1.5rem 3.5rem;
-      background: radial-gradient(circle at top, #291c0e 0%, var(--bg-dark) 75%);
+      padding: 6rem 1.5rem 4rem;
       border-bottom: 1px solid var(--border);
     }
 
-    .badge {
-      display: inline-block;
-      padding: 0.4rem 1.2rem;
-      border: 1px solid var(--gold);
-      border-radius: 50px;
-      color: var(--gold-light);
-      font-size: 0.75rem;
-      letter-spacing: 2.5px;
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.32em;
       text-transform: uppercase;
-      margin-bottom: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
     }
 
     header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 5.5vw, 4rem);
-      color: var(--gold-light);
-      margin-bottom: 0.5rem;
-      letter-spacing: 0.5px;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+      margin-bottom: 1rem;
+      line-height: 1.15;
     }
 
-    .tagline-urdu {
+    header h1 span {
+      color: var(--gold-bright);
+    }
+
+    .subtitle {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.35rem;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
       color: var(--gold);
-      margin-bottom: 1rem;
-      letter-spacing: 0.5px;
+      max-width: 680px;
+      margin: 0 auto 1.4rem;
+      font-weight: 400;
     }
 
-    header p {
-      max-width: 700px;
+    header p.lead {
+      max-width: 600px;
       margin: 0 auto;
-      color: var(--muted);
-      font-size: 0.98rem;
+      color: var(--stone);
+      font-size: 0.92rem;
       font-weight: 300;
+      letter-spacing: 0.01em;
     }
 
-    /* Filter Buttons */
-    .filter-container {
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2.2rem auto 0;
+      width: 180px;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .divider-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* Navigation / Filter Bar */
+    .filter-wrap {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 0.85rem;
-      padding: 2.2rem 1rem 1.2rem;
+      gap: 0.5rem;
+      padding: 2.8rem 1rem 1.8rem;
     }
 
     .filter-btn {
       background: transparent;
-      color: var(--cream);
-      border: 1px solid var(--border);
-      padding: 0.65rem 1.45rem;
-      border-radius: 50px;
-      font-size: 0.88rem;
-      letter-spacing: 0.4px;
+      color: var(--stone);
+      border: 1px solid transparent;
+      padding: 0.55rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.3s ease;
-      font-family: 'Poppins', sans-serif;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      font-family: 'Inter', sans-serif;
     }
 
-    .filter-btn:hover,
+    .filter-btn:hover {
+      color: var(--ivory);
+      border-color: var(--border);
+    }
+
     .filter-btn.active {
-      background: linear-gradient(135deg, var(--gold), var(--saffron));
-      color: #0c0906;
-      font-weight: 600;
-      border-color: transparent;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.2);
+      color: var(--gold-bright);
+      border-color: var(--border-strong);
+      background: rgba(201, 169, 110, 0.08);
     }
 
     /* Grid */
     .container {
-      max-width: 1220px;
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 1.5rem 1.2rem 4.5rem;
+      padding: 1rem 1.5rem 5.5rem;
     }
 
     .biryani-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
-      gap: 1.8rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
     }
 
+    /* Editorial Card */
     .card {
-      background: var(--card-bg);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.8rem;
+      padding: 2.2rem 2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease, background-color 0.45s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 2rem;
+      right: 2rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.45s ease;
     }
 
     .card:hover {
       transform: translateY(-6px);
-      border-color: var(--gold);
-      box-shadow: 0 14px 34px rgba(212, 175, 55, 0.12);
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
     }
 
-    .card-top {
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.9rem;
+      margin-bottom: 1.4rem;
     }
 
-    .region-tag {
-      font-size: 0.72rem;
+    .card-index {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--gold);
+    }
+
+    .region-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: var(--saffron);
-      font-weight: 600;
-    }
-
-    .spice-level {
-      font-size: 0.78rem;
-      color: #ff8b6b;
-      background: rgba(255, 107, 74, 0.1);
-      padding: 0.22rem 0.65rem;
-      border-radius: 20px;
-      border: 1px solid rgba(255, 107, 74, 0.2);
+      color: var(--stone);
     }
 
     .card h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.55rem;
-      color: var(--gold-light);
-      margin-bottom: 0.4rem;
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--ivory);
+      margin-bottom: 0.45rem;
+      line-height: 1.3;
     }
 
     .origin-line {
-      font-size: 0.82rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.02rem;
       color: var(--gold);
-      margin-bottom: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .distinction {
+      font-size: 0.87rem;
+      color: var(--stone);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+    }
+
+    /* Spice Intensity Bar */
+    .intensity-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--border);
+      margin-bottom: 1.2rem;
+    }
+
+    .intensity-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    .intensity-bars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bar {
+      width: 14px;
+      height: 2px;
+      background: rgba(201, 169, 110, 0.2);
+    }
+
+    .bar.filled {
+      background: var(--gold-bright);
+    }
+
+    .intensity-text {
+      font-size: 0.72rem;
+      color: var(--gold-bright);
+      margin-left: 8px;
       font-weight: 400;
     }
 
-    .famous-box {
-      background: rgba(212, 175, 55, 0.06);
-      border-left: 3px solid var(--gold);
-      padding: 0.85rem 1rem;
-      border-radius: 6px;
-      font-size: 0.86rem;
-      color: var(--cream);
-      margin-bottom: 1.4rem;
-      font-weight: 300;
-    }
-
-    .famous-box strong {
-      color: var(--gold-light);
-      display: block;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      margin-bottom: 0.3rem;
-      font-weight: 600;
-    }
-
+    /* Action Button */
     .recipe-btn {
       width: 100%;
-      padding: 0.8rem;
-      border-radius: 10px;
-      border: 1px solid var(--gold);
       background: transparent;
-      color: var(--gold-light);
-      font-weight: 500;
-      font-size: 0.88rem;
-      letter-spacing: 0.6px;
+      border: 1px solid var(--border-strong);
+      color: var(--ivory);
+      padding: 0.85rem 1rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.35s ease;
+      font-family: 'Inter', sans-serif;
     }
 
     .recipe-btn:hover {
       background: var(--gold);
-      color: #0c0906;
+      color: #070605;
+      border-color: var(--gold);
       font-weight: 600;
     }
 
@@ -217,132 +318,164 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.86);
-      backdrop-filter: blur(7px);
+      background: rgba(5, 4, 3, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 1.2rem;
       z-index: 1000;
     }
 
     .modal-overlay.show {
       display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .modal {
-      background: #15100a;
-      border: 1px solid var(--gold);
-      border-radius: 18px;
-      max-width: 680px;
+      background: #0d0b09;
+      border: 1px solid var(--border-strong);
+      max-width: 720px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 2.2rem;
+      padding: 3rem 2.6rem;
       position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
     }
 
     .close-btn {
       position: absolute;
-      top: 1.2rem;
-      right: 1.3rem;
-      background: rgba(255, 255, 255, 0.08);
+      top: 1.4rem;
+      right: 1.5rem;
+      background: transparent;
       border: 1px solid var(--border);
-      color: var(--cream);
-      font-size: 1.4rem;
+      color: var(--stone);
       width: 38px;
       height: 38px;
-      border-radius: 50%;
+      font-size: 1.3rem;
       cursor: pointer;
-      line-height: 1;
-      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
     }
 
     .close-btn:hover {
-      background: var(--gold);
-      color: #0c0906;
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .modal-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
     }
 
     .modal h2 {
-      font-family: 'Playfair Display', serif;
-      color: var(--gold-light);
-      font-size: 1.9rem;
-      margin: 0.3rem 0;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 500;
+      color: var(--ivory);
       padding-right: 2.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-origin {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
     }
 
     .modal-section {
-      margin-top: 1.35rem;
-      padding-top: 1.1rem;
+      padding: 1.4rem 0;
       border-top: 1px solid var(--border);
     }
 
     .modal-section h3 {
-      font-size: 0.85rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: var(--gold);
-      margin-bottom: 0.5rem;
-      font-weight: 600;
+      color: var(--gold-bright);
+      margin-bottom: 0.75rem;
+      font-weight: 500;
     }
 
     .modal-section p, .modal-section li {
       font-size: 0.9rem;
-      color: var(--cream);
-      margin-bottom: 0.45rem;
+      color: #d6cfc3;
       font-weight: 300;
+      line-height: 1.75;
+      margin-bottom: 0.5rem;
     }
 
     .modal-section ul, .modal-section ol {
-      padding-left: 1.3rem;
+      padding-left: 1.2rem;
     }
 
+    /* Footer */
     footer {
       text-align: center;
-      padding: 2.2rem 1rem;
+      padding: 3rem 1.5rem;
       border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.85rem;
-      letter-spacing: 0.3px;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stone);
     }
 
     footer span {
-      color: var(--gold-light);
-      font-family: 'Playfair Display', serif;
+      color: var(--gold-bright);
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 600px) {
+      .modal { padding: 2.2rem 1.5rem; }
+      header { padding: 4.5rem 1.2rem 3rem; }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="badge">Shaan-e-Hindustan • Royal Heritage</div>
-    <h1>Dastarkhwan-e-Biryani</h1>
-    <div class="tagline-urdu">“Zaiqa, Khushboo aur Riwayat ki ek Shahi Dastan”</div>
-    <p>An exquisite chronicle of India’s most celebrated royal biryanis—exploring their noble lineage (<em>Tareekh</em>), signature distinction (<em>Khasoosiyat</em>), and timeless culinary craft (<em>Tarkeeb</em>).</p>
+    <div class="eyebrow">The Culinary Archives of India</div>
+    <h1>Dastarkhwan-e-<span>Biryani</span></h1>
+    <div class="subtitle">“A timeless anthology of saffron, smoke, and slow-sealed perfection.”</div>
+    <p class="lead">Explore eight illustrious regional traditions—each defined by royal patronage, heirloom grains, and generations of culinary mastery.</p>
+    <div class="divider"><div class="divider-diamond"></div></div>
   </header>
 
-  <div class="filter-container">
-    <button class="filter-btn active" onclick="filterBiryanis('all', this)">All Traditions</button>
+  <nav class="filter-wrap" aria-label="Filter by region">
+    <button class="filter-btn active" onclick="filterBiryanis('all', this)">All Regions</button>
     <button class="filter-btn" onclick="filterBiryanis('South India', this)">South India</button>
-    <button class="filter-btn" onclick="filterBiryanis('North & East', this)">North & East</button>
+    <button class="filter-btn" onclick="filterBiryanis('North & East', this)">North &amp; East</button>
     <button class="filter-btn" onclick="filterBiryanis('West India', this)">West India</button>
-  </div>
+  </nav>
 
   <main class="container">
     <div class="biryani-grid" id="biryaniGrid"></div>
   </main>
 
-  <!-- Modal -->
   <div class="modal-overlay" id="recipeModal" onclick="closeModalOutside(event)">
     <div class="modal">
-      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <button class="close-btn" onclick="closeModal()" aria-label="Close modal">&times;</button>
       <div id="modalContent"></div>
     </div>
   </div>
 
   <footer>
-    Preserving the Royal Art of Dum Pukht &nbsp;|&nbsp; <span>Dastarkhwan-e-Biryani</span>
+    Curated in Celebration of Royal Indian Gastronomy &nbsp;·&nbsp; <span>Dastarkhwan-e-Biryani</span>
   </footer>
 
   <script>
@@ -350,114 +483,175 @@
       {
         name: "Hyderabadi Kachhi Dum",
         region: "South India",
-        origin: "Hyderabad, Deccan (Court of the Nizams)",
-        spice: "🌶️🌶️🌶️ Tund & Fiery",
-        famous: "Distinguished by the 'Kachhi' (raw) method, where marinated meat and half-cooked Basmati are sealed in a dough-rimmed handi to slow-cook together in their own aromatic steam.",
-        history: "Born in the opulent 18th-century kitchens of the Asaf Jahi Nizams, this dish represents a regal synthesis of Mughlai refinement and bold Telugu spices.",
-        ingredients: ["Aged long-grain Basmati rice", "Prime marinated mutton or chicken", "Golden crisp fried onions (Birista)", "Saffron-infused warm milk (Zafran)", "Fresh mint (Pudina) & coriander", "Whole royal spices (Shahi Jeera, Cardamom, Mace)"],
+        origin: "Hyderabad, Telangana · Courts of the Nizams",
+        spiceLevel: 5,
+        spiceText: "Bold",
+        famous: "Crafted through the revered raw-layered method, where marinated meat and parboiled aged Basmati are sealed inside a heavy cauldron to steam together in saffron and mint.",
+        history: "Originating in the opulent 18th-century kitchens of the Asaf Jahi Nizams, this masterpiece bridges Mughal elegance with the spirited spice heritage of the Deccan.",
+        ingredients: [
+          "Aged long-grain Basmati rice",
+          "Prime bone-in mutton or chicken",
+          "Crisp golden caramelized onions",
+          "Saffron strands steeped in warm milk",
+          "Fresh mint, cilantro, and lime juice",
+          "Whole royal spices including shahi jeera and green cardamom"
+        ],
         steps: [
-          "Marinate the meat overnight with strained yogurt, ginger-garlic, red chilli, crushed fried onions, and royal spices.",
-          "Layer the marinated raw meat at the base of a heavy-bottomed handi, followed by 70%-cooked fragrant Basmati rice.",
-          "Crown the layers with saffron milk, pure clarified butter (Ghee), fresh herbs, and crisp birista.",
-          "Seal the vessel tightly with wheat dough (Dum) and slow-cook over gentle heat for 45 minutes until tender."
+          "Marinate the raw meat overnight with thick yogurt, ginger-garlic paste, crushed caramelized onions, red chilli, and warm aromatic spices.",
+          "Arrange the marinated meat at the base of a heavy-bottomed pot and crown it with seventy-percent cooked Basmati rice.",
+          "Drizzle warm saffron milk, clarified butter, fresh herbs, and crisp onions over the surface.",
+          "Seal the lid with wheat dough and slow-cook over gentle heat for forty-five minutes until fragrant and tender."
         ]
       },
       {
-        name: "Lucknowi (Awadhi) Biryani",
+        name: "Lucknowi Awadhi",
         region: "North & East",
-        origin: "Lucknow, Awadh (Era of Nawab Asaf-ud-Daula)",
-        spice: "🌶️ Narm & Aromatic",
-        famous: "Celebrated not for heat, but for its poetic fragrance (Khushboo)—infused with kewra, rose water (Gulab Jal), saffron, and delicate edible attar.",
-        history: "Perfected in the royal courts of Awadh using the 'Pukki' technique, where meat and rice are lovingly cooked separately before uniting on gentle Dum.",
-        ingredients: ["Extra-long Basmati rice", "Tender mutton or chicken", "Fragrant spiced stock (Yakhni)", "Kewra essence & rose water", "Kashmiri saffron strands", "Pure Desi Ghee"],
+        origin: "Lucknow, Uttar Pradesh · Era of the Nawabs",
+        spiceLevel: 2,
+        spiceText: "Delicate",
+        famous: "Celebrated for perfume over pungency—velvety grains infused with saffron, kewra essence, rose water, and subtle edible floral extracts.",
+        history: "Perfected in the royal courts of Awadh using the gentle cooked-layer technique, where meat and rice are separately prepared before uniting under quiet steam.",
+        ingredients: [
+          "Extra-long aged Basmati rice",
+          "Tender cuts of mutton or chicken",
+          "Slow-simmered spiced meat broth",
+          "Kewra essence and distilled rose water",
+          "Kashmiri saffron strands",
+          "Pure clarified butter"
+        ],
         steps: [
-          "Simmer the meat gently with a muslin bundle (Potli) of whole aromatics until fork-tender, reserving the rich Yakhni broth.",
-          "Parboil the aged Basmati rice inside the strained, delicately perfumed Yakhni.",
-          "Assemble alternating layers of meat and rice, drizzle saffron milk, kewra, and ghee, then seal for a serene 25-minute Dum."
+          "Simmer the meat gently with a muslin sachet of whole spices until remarkably tender, then strain and reserve the aromatic broth.",
+          "Parboil the aged Basmati rice directly in the seasoned broth for delicate depth.",
+          "Layer the meat and rice alternately, finish with saffron milk, kewra, rose water, and ghee, then rest sealed over low heat for twenty-five minutes."
         ]
       },
       {
-        name: "Kolkata Biryani",
+        name: "Kolkata Royal",
         region: "North & East",
-        origin: "Metiabruz, Kolkata (Nawab Wajid Ali Shah)",
-        spice: "🌶️ Subtle & Refined",
-        famous: "Instantly recognized by its prized golden potato (Aloo) and boiled egg—silken, delicately sweet, and perfumed with mitha attar.",
-        history: "Following the 1856 exile of Nawab Wajid Ali Shah from Lucknow to Kolkata, his royal Khansamas introduced spiced potatoes to balance the feast, creating an enduring classic.",
-        ingredients: ["Long-grain Basmati rice", "Golden-seared saffron potatoes", "Hard-boiled eggs", "Tender mutton or chicken", "Mitha attar & kewra water", "Nutmeg & mace (Jaiphal-Javitri)"],
+        origin: "Metiabruz, Kolkata · Nawab Wajid Ali Shah",
+        spiceLevel: 2,
+        spiceText: "Subtle",
+        famous: "Unmistakable for its velvety golden potato and boiled egg—lightly spiced, delicately aromatic, and kissed with floral sweetness.",
+        history: "Following the 1856 exile of Nawab Wajid Ali Shah from Lucknow to Kolkata, his royal chefs introduced spiced potatoes to enrich the banquet, creating an enduring icon.",
+        ingredients: [
+          "Long-grain Basmati rice",
+          "Saffron-infused golden seared potatoes",
+          "Hard-boiled eggs",
+          "Succulent mutton or chicken",
+          "Distilled sweet floral essence and kewra water",
+          "Freshly grated nutmeg and mace"
+        ],
         steps: [
-          "Simmer halved potatoes in lightly salted, saffron-tinted water, then gently sear them in ghee to a golden finish.",
-          "Slow-cook the meat with delicate spices and a hint of mild fragrance.",
-          "Layer rice, meat, seared potatoes, and eggs; finish with mitha attar, ghee, and saffron before sealing for Dum."
+          "Simmer halved potatoes in lightly salted, saffron-tinted water, then sear in clarified butter until softly golden.",
+          "Braise the meat gently with mild spices and delicate aromatics until tender.",
+          "Compose layers of rice, meat, potatoes, and eggs; mist with floral essence and ghee before sealing for a quiet final steam."
         ]
       },
       {
-        name: "Malabar Biryani",
+        name: "Malabar Coastal",
         region: "South India",
-        origin: "Kozhikode (Calicut), Kerala Coast",
-        spice: "🌶️🌶️ Balanced & Fragrant",
-        famous: "Replaces traditional Basmati with prized short-grain 'Kaima' (Jeerakasala) rice, enriched with caramelized shallots, toasted cashews, and plump raisins.",
-        history: "Shaped by centuries of maritime exchange between Arab merchants and the Malabar coast, blending Arabian rice techniques with lush Kerala spices.",
-        ingredients: ["Kaima / Jeerakasala short-grain rice", "Chicken, mutton, or coastal fish", "Toasted cashews & golden raisins", "Pure Desi Ghee", "Crushed green chillies", "Crisp fried shallots"],
+        origin: "Kozhikode, Kerala · Historic Spice Coast",
+        spiceLevel: 3,
+        spiceText: "Balanced",
+        famous: "Replaces long Basmati with prized short-grain Kaima rice, crowned with caramelized shallots, toasted cashews, and plump golden raisins.",
+        history: "Shaped by centuries of maritime trade along the Arabian Sea, blending Middle Eastern rice traditions with the lush spice gardens of Kerala.",
+        ingredients: [
+          "Heirloom Kaima short-grain rice",
+          "Chicken, mutton, or firm coastal fish",
+          "Toasted cashews and sweet raisins",
+          "Pure clarified butter",
+          "Crushed green chillies and fresh curry leaves",
+          "Crisp golden fried shallots"
+        ],
         steps: [
-          "Roast cashews, raisins, and thinly sliced shallots in pure ghee until richly golden; set aside for garnish.",
-          "Cook the protein in a fragrant masala of green chillies, tomatoes, mint, and warm coastal spices.",
-          "Layer ghee-tossed Kaima rice over the masala, crown with fried nuts and shallots, and rest on gentle Dum."
+          "Toast cashews, plump raisins, and thinly sliced shallots in clarified butter until deeply golden and reserve for garnish.",
+          "Simmer the protein in a fragrant blend of tomatoes, green chillies, fresh mint, and coastal whole spices.",
+          "Layer ghee-tossed Kaima rice over the masala, scatter with roasted nuts and shallots, and steam gently until aromatic."
         ]
       },
       {
-        name: "Ambur Biryani",
+        name: "Ambur Heritage",
         region: "South India",
-        origin: "Ambur, Tamil Nadu (Nawabs of Arcot)",
-        spice: "🌶️🌶️ Vibrant & Tangy",
-        famous: "Crafted with heirloom 'Seeraga Samba' rice and a signature soaked red chilli paste, offering a lively balance of heat, tomato tang, and curd.",
-        history: "Originating in the kitchens of the Nawabs of Arcot, this iconic biryani is traditionally paired with a rich roasted brinjal curry (Ennai Kathirikai).",
-        ingredients: ["Heirloom Seeraga Samba rice", "Mutton or chicken", "Soaked red chilli paste", "Ripe tomatoes & thick curd", "Fresh mint & coriander leaves"],
+        origin: "Ambur, Tamil Nadu · Nawabs of Arcot",
+        spiceLevel: 4,
+        spiceText: "Vibrant",
+        famous: "Distinguished by heirloom Seeraga Samba rice and soaked red chilli paste, delivering a bright interplay of heat, ripe tomato, and cultured yogurt.",
+        history: "Emerging from the storied kitchens of the Nawabs of Arcot, this celebrated southern classic is traditionally accompanied by roasted eggplant relish.",
+        ingredients: [
+          "Fragrant Seeraga Samba rice",
+          "Tender mutton or chicken",
+          "Soaked dried red chilli paste",
+          "Ripe tomatoes and thick curd",
+          "Fresh mint and coriander leaves"
+        ],
         steps: [
-          "Soak dried red chillies in warm water and grind into a velvety, vivid crimson paste.",
-          "Sauté onions, ginger-garlic, tomatoes, curd, and the chilli paste until fragrant, then braise the meat.",
-          "Fold in washed Seeraga Samba rice and cook together in one pot over a low flame until fluffy and aromatic."
+          "Soak dried red chillies in warm water and grind into a smooth, vibrant crimson paste.",
+          "Sauté onions, ginger-garlic, tomatoes, curd, and chilli paste until glossy, then braise the meat until tender.",
+          "Fold in washed Seeraga Samba rice and cook together in a single pot over gentle heat until fluffy and infused."
         ]
       },
       {
-        name: "Dindigul Thalappakatti",
+        name: "Dindigul Pepper",
         region: "South India",
-        origin: "Dindigul, Tamil Nadu (Est. 1957)",
-        spice: "🌶️🌶️🌶️ Peppery & Bold",
-        famous: "Defined by freshly pounded black pepper (Kali Mirch), cumin, and small shallots—lending a dramatic dark hue and unmistakable fiery warmth.",
-        history: "Founded in 1957 by Nagasamy Naidu, famously known for his traditional turban (Thalappa), this dish became a hallmark of South Indian heritage.",
-        ingredients: ["Seeraga Samba rice", "Tender young goat meat", "Freshly stone-ground black pepper", "Pearl onions (shallots)", "Fresh lemon juice & mint"],
+        origin: "Dindigul, Tamil Nadu · Est. 1957",
+        spiceLevel: 5,
+        spiceText: "Fiery",
+        famous: "Anchored by freshly stone-ground black pepper, fennel, and pearl shallots—lending a dramatic deep hue and unmistakable peppery warmth.",
+        history: "Established in 1957 by Nagasamy Naidu, famed for his signature turban, this dish rose from a modest kitchen to a pillar of South Indian culinary pride.",
+        ingredients: [
+          "Heirloom Seeraga Samba rice",
+          "Young bone-in goat meat",
+          "Freshly cracked black peppercorns",
+          "Small pearl onions",
+          "Fresh lemon juice and garden mint"
+        ],
         steps: [
-          "Coarsely grind black peppercorns, fennel, cumin, and coriander seeds fresh before cooking.",
-          "Slow-roast shallots and tender meat in this bold spice blend until deeply aromatic.",
-          "Add Seeraga Samba rice, water, and a bright finish of lemon juice; simmer gently until perfected."
+          "Coarsely grind black pepper, fennel, cumin, and coriander seeds fresh moments before cooking.",
+          "Caramelize pearl onions and sear the meat in the aromatic spice blend until deeply fragrant.",
+          "Simmer with Seeraga Samba rice and a finishing squeeze of fresh lemon juice until every grain glistens."
         ]
       },
       {
-        name: "Sindhi Biryani",
+        name: "Sindhi Spiced",
         region: "West India",
-        origin: "Sindh Heritage (Celebrated in Mumbai & Gujarat)",
-        spice: "🌶️🌶️🌶️ Zesty & Intricate",
-        famous: "A symphony of tangy dried plums (Aloo Bukhara), velvety yogurt, green chillies, and crisp fried potatoes that awaken every sense.",
-        history: "Carried across generations by the Sindhi community, this vibrant biryani holds a place of pride at grand celebrations across western India.",
-        ingredients: ["Aged Basmati rice", "Mutton or chicken", "Tangy dried plums (Aloo Bukhara)", "Golden fried potato wedges", "Slit green chillies", "Rich curd & tomatoes"],
+        origin: "Sindh Heritage · Celebrated Across Western India",
+        spiceLevel: 4,
+        spiceText: "Zesty",
+        famous: "A lively mosaic of tangy dried plums, velvety yogurt, crisp green chillies, and golden potato wedges crafted to awaken the palate.",
+        history: "Carried across generations by the Sindhi community, this festive centerpiece graces grand weddings and family gatherings across Mumbai and Gujarat.",
+        ingredients: [
+          "Aged long-grain Basmati rice",
+          "Mutton or chicken",
+          "Tangy dried plums",
+          "Golden fried potato wedges",
+          "Slit green chillies and ripe tomatoes",
+          "Creamy cultured yogurt"
+        ],
         steps: [
-          "Prepare an assertive, tangy masala by slow-cooking meat with tomatoes, curd, green chillies, and dried plums.",
-          "Interleave fried potato wedges and fragrant parboiled Basmati rice over the rich gravy.",
-          "Garnish with saffron strands, fresh mint, and ghee, then seal for a brief aromatic Dum."
+          "Build a lively, tangy gravy by slow-cooking the meat with tomatoes, yogurt, green chillies, and dried plums.",
+          "Interleave crisp potato wedges and parboiled fragrant Basmati rice over the rich base.",
+          "Finish with saffron strands, fresh mint, and ghee, then seal briefly so every layer marries."
         ]
       },
       {
-        name: "Bohri Biryani",
+        name: "Bohri Smoky",
         region: "West India",
-        origin: "Dawoodi Bohra Community (Gujarat & Mumbai)",
-        spice: "🌶️🌶️ Smoky & Sumptuous",
-        famous: "Celebrated for its signature live charcoal smoke (Dhungar), delicate sweetness, and generously spiced golden potatoes.",
-        history: "The crowning jewel of traditional Dawoodi Bohra communal feasts (Thaal), cherished for its unmistakable smoky aroma and balanced richness.",
-        ingredients: ["Long-grain Basmati rice", "Tender mutton or chicken", "Golden fried potatoes", "Live charcoal & ghee (Dhungar)", "Ripe tomatoes & Kashmiri chilli"],
+        origin: "Dawoodi Bohra Community · Gujarat & Mumbai",
+        spiceLevel: 3,
+        spiceText: "Smoky",
+        famous: "Prized for its whisper of live charcoal smoke, gentle sweetness, and generously spiced golden potatoes.",
+        history: "The crowning treasure of traditional Dawoodi Bohra communal feasts, admired for its refined balance of aromatic smoke and comforting richness.",
+        ingredients: [
+          "Long-grain Basmati rice",
+          "Tender mutton or chicken",
+          "Golden fried potatoes",
+          "Live glowing charcoal and pure ghee for smoking",
+          "Ripe tomatoes and Kashmiri red chilli"
+        ],
         steps: [
-          "Simmer the meat in a lush, ruby-red tomato and Kashmiri chilli masala until velvety and rich.",
-          "Infuse the dish with 'Dhungar'—placing glowing charcoal drizzled with pure ghee inside the pot for a smoky essence.",
-          "Layer fragrant Basmati rice and crisp fried potatoes, then seal tightly to marry the royal aromas."
+          "Slow-cook the meat in a ruby-rich masala of ripe tomatoes, mild Kashmiri chilli, and aromatic spices.",
+          "Infuse the pot with live charcoal drizzled with pure ghee to lend a signature veil of wood smoke.",
+          "Layer fragrant Basmati rice and crisp golden potatoes, then seal tightly to lock in the royal aroma."
         ]
       }
     ];
@@ -466,28 +660,42 @@
     const modal = document.getElementById('recipeModal');
     const modalContent = document.getElementById('modalContent');
 
+    function renderBars(level) {
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        html += `<span class="bar ${i <= level ? 'filled' : ''}"></span>`;
+      }
+      return html;
+    }
+
     function renderCards(filter = 'all') {
       grid.innerHTML = '';
       const filtered = filter === 'all' ? biryanis : biryanis.filter(b => b.region === filter);
 
-      filtered.forEach(item => {
+      filtered.forEach((item, displayIdx) => {
         const idx = biryanis.indexOf(item);
-        const card = document.createElement('div');
+        const card = document.createElement('article');
         card.className = 'card';
         card.innerHTML = `
           <div>
-            <div class="card-top">
-              <span class="region-tag">${item.region}</span>
-              <span class="spice-level">${item.spice}</span>
+            <div class="card-meta">
+              <span class="card-index">No. 0${displayIdx + 1}</span>
+              <span class="region-label">${item.region}</span>
             </div>
             <h2>${item.name}</h2>
-            <p class="origin-line">✦ Origin: ${item.origin}</p>
-            <div class="famous-box">
-              <strong>Khasoosiyat (Signature Distinction)</strong>
-              ${item.famous}
-            </div>
+            <p class="origin-line">${item.origin}</p>
+            <p class="distinction">${item.famous}</p>
           </div>
-          <button class="recipe-btn" onclick="openModal(${idx})">Explore Tareekh &amp; Tarkeeb</button>
+          <div>
+            <div class="intensity-row">
+              <span class="intensity-label">Spice Profile</span>
+              <div class="intensity-bars">
+                ${renderBars(item.spiceLevel)}
+                <span class="intensity-text">${item.spiceText}</span>
+              </div>
+            </div>
+            <button class="recipe-btn" onclick="openModal(${idx})">View Provenance &amp; Recipe</button>
+          </div>
         `;
         grid.appendChild(card);
       });
@@ -502,27 +710,27 @@
     function openModal(index) {
       const b = biryanis[index];
       modalContent.innerHTML = `
-        <span class="region-tag">${b.region} &nbsp;•&nbsp; ${b.spice}</span>
+        <div class="modal-eyebrow">${b.region} &nbsp;·&nbsp; ${b.spiceText} Profile</div>
         <h2>${b.name}</h2>
-        <p class="origin-line">✦ <strong>Origin:</strong> ${b.origin}</p>
+        <div class="modal-origin">${b.origin}</div>
 
         <div class="modal-section">
-          <h3>Tareekh (Royal History)</h3>
+          <h3>Historical Provenance</h3>
           <p>${b.history}</p>
         </div>
 
         <div class="modal-section">
-          <h3>Khasoosiyat (Why It Is Celebrated)</h3>
+          <h3>Signature Distinction</h3>
           <p>${b.famous}</p>
         </div>
 
         <div class="modal-section">
-          <h3>Ajza (Signature Ingredients)</h3>
+          <h3>Key Ingredients</h3>
           <ul>${b.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>
         </div>
 
         <div class="modal-section">
-          <h3>Tarkeeb (The Royal Method)</h3>
+          <h3>Method of Preparation</h3>
           <ol>${b.steps.map(s => `<li>${s}</li>`).join('')}</ol>
         </div>
       `;
@@ -539,4 +747,8 @@
       }
     }
 
-    // Initial Lo
+    // Initial Load
+    renderCards('all');
+  </script>
+</body>
+</html>
